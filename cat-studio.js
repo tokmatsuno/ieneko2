@@ -12,7 +12,7 @@
   const poseNames={hello:'手をあげて、ごあいさつ',scared:'ちょっと、どきどき',hungry:'ごはんを待つ',curious:'そっと、のぞきこむ',resting:'丸くなって、ひと休み'};
   const eyeBounds={hello:[.28,.07,.74,.24],scared:[.22,.15,.66,.34],hungry:[.30,.10,.76,.30],curious:[.12,.37,.55,.64],resting:null};
   Object.assign(sources,{
-    'kiss-rock':'dist/cat-kiss-rock.png','evh-tapping':'dist/cat-evh-tapping.png',kamehameha:'dist/cat-kamehameha.png',dj:'dist/cat-dj.png',
+    'beat-it':'dist/cat-beat-it.png','kiss-rock':'dist/cat-kiss-rock.png','evh-tapping':'dist/cat-evh-tapping.png',kamehameha:'dist/cat-kamehameha.png',dj:'dist/cat-dj.png',
     bristling:'dist/cat-bristling.png',drunken:'dist/cat-drunken.png',oppappi:'dist/cat-oppappi.png',scooter:'dist/cat-scooter.png',napping:'dist/cat-napping.png','sports-car':'dist/cat-sports-car.png',guitar:'dist/cat-guitar.png',reading:'dist/cat-reading.png',gardening:'dist/cat-gardening.png',
     'mantis-boxing':'dist/cat-mantis-boxing.png','clark-pose':'dist/cat-clark-pose.png','kannon-batting':'dist/cat-shinto-batting.png',sauna:'dist/cat-sauna.png',
   });
@@ -31,7 +31,10 @@
     {key:'moon',title:'おうちで、だれかと',note:'ギター、本、おしゃべり。好きな一曲も持ち寄る、あたたかな一日。',poses:['guitar','reading','oppappi','hungry','hello','dj','evh-tapping']},
     {key:'rose',title:'おうちで、気ままに',note:'昼寝も、ひとり演奏会も。気ままに充電する一日。',poses:['napping','bristling','guitar','reading','drunken','resting','scared','kamehameha']},
   ];
-  const featured=['evh-tapping','kamehameha','dj','kiss-rock','mantis-boxing','clark-pose','kannon-batting','sauna'];
+  Object.assign(poseNames,{'beat-it':'Beat It風、赤いジャケットでダンス'});
+  Object.assign(poseShortNames,{'beat-it':'Beat It風ダンス'});
+  Object.assign(eyeBounds,{'beat-it':[.44,.15,.65,.22]});
+  const featured=['beat-it','evh-tapping','kamehameha','dj','kiss-rock','mantis-boxing','clark-pose','kannon-batting','sauna'];
   Object.assign(poseNames,{'kiss-rock':'KISS風、ロックな猫'});Object.assign(poseShortNames,{'kiss-rock':'KISS風ロック'});Object.assign(eyeBounds,{'kiss-rock':[.36,.12,.62,.20]});
   quadrants.forEach(q=>{q.poses=[...new Set([...q.poses,...featured])];q.featured=featured;});
   const quadrantFor=p=>(p.y>=5?2:0)+(p.x>=5?1:0);
@@ -44,6 +47,7 @@
     bristling:[[.29,.48],[.65,.58],[.90,.24],[.54,.91]],drunken:[[.60,.20],[.52,.52],[.78,.65],[.49,.94]],oppappi:[[.55,.23],[.55,.56],[.23,.52],[.52,.93]],scooter:[[.46,.15],[.57,.53],[.86,.46],[.56,.80]],napping:[[.26,.24],[.64,.58],[.65,.83],[.60,.80]],'sports-car':[[.62,.23],[.62,.39],[.87,.33],[.53,.42]],guitar:[[.48,.22],[.52,.56],[.84,.73],[.55,.87]],reading:[[.52,.19],[.51,.56],[.25,.85],[.60,.87]],gardening:[[.54,.23],[.63,.57],[.85,.53],[.68,.92]],
     'mantis-boxing':[[.50,.23],[.53,.55],[.17,.45],[.53,.88]],'clark-pose':[[.45,.20],[.49,.55],[.83,.54],[.50,.90]],'kannon-batting':[[.43,.23],[.49,.56],[.83,.53],[.52,.91]],sauna:[[.50,.21],[.52,.55],[.67,.76],[.52,.80]],
   });
+  landmarks['beat-it']=[[.54,.20],[.48,.48],[.87,.46],[.50,.88]];
   function derive(answers,quests,point) {
     const choices=Array.from({length:5},(_,i)=>answers[i]?.choice??window.JourneyModel?.normalize(answers[i]).choice??-1);
     const weights=Array.from({length:5},(_,i)=>window.JourneyModel?.weights(answers[i])||null);
@@ -130,6 +134,10 @@
   }
   function inPolygon(x,y,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;}
   function protectedProp(x,y,pose){
+    if(pose==='beat-it'){
+      if(((x-.58)/.075)**2+((y-.395)/.04)**2<1)return false;
+      return inPolygon(x,y,[[.16,.20],[.39,.29],[.50,.31],[.62,.30],[.67,.36],[.77,.39],[.79,.46],[.64,.47],[.64,.59],[.42,.61],[.25,.59],[.24,.49],[.30,.36],[.18,.30]])||inPolygon(x,y,[[.39,.54],[.61,.54],[.71,.64],[.84,.79],[.90,.86],[.90,.89],[.79,.90],[.75,.84],[.60,.74],[.51,.71],[.37,.77],[.23,.85],[.18,.89],[.04,.89],[.05,.84],[.14,.73],[.28,.63],[.36,.57]]);
+    }
     if(pose==='kiss-rock'){
       if(((x-.22)/.09)**2+((y-.49)/.07)**2<1||((x-.75)/.08)**2+((y-.33)/.07)**2<1)return false;
       return y>.79||(x>.31&&x<.64&&y>.09&&y<.21)||inPolygon(x,y,[[.26,.24],[.38,.26],[.40,.40],[.29,.46],[.25,.36]])||inPolygon(x,y,[[.55,.26],[.64,.29],[.64,.52],[.53,.48]])||inPolygon(x,y,[[.03,.56],[.96,.18],[1,.28],[.49,.66],[.24,.72],[.11,.64]]);

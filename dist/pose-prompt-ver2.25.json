@@ -1,0 +1,7 @@
+{
+  "version": "2.25",
+  "mode": "built-in image generation",
+  "reference": "dist/cat-oppappi.png",
+  "output": "dist/cat-beat-it.png",
+  "prompt": "Use case: illustration-story. Asset type: transparent cat pose artwork for the existing IENEKO web application. Reference image: retain this exact adorable cat's round face, richly hand-drawn individual fur strands, ink contours, cream and charcoal fur, golden eyes and pink inner ears; no human face. Create one full-body cat performing a Michael Jackson Beat It inspired energetic dance move, wearing a vivid red zippered leather jacket over a light shirt and dark trousers. Feet planted far apart, knees bent, torso angled, one forepaw thrust diagonally outward to the viewer's left and other forepaw bent across the chest, tail curved out to the right, feline paws visible. Recognizable lively angular 1980s dance attitude, friendly confident expression. Keep entire cat and tail in frame with generous transparent margin. Portrait 2:3 composition, standalone cutout, genuinely transparent background, no scenery, no text, no logo, no extra limbs. Preserve the reference illustration's tactile fur and face style."
+}
