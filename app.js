@@ -772,14 +772,20 @@ function renderAnswerSaveState() {
   if (answerSaving) return;
   const fields = answerCollectionFields(), prior = MapDataClient.previous(fields);
   const confirmed = prior?.synced && prior.published && prior.public_id;
-  renderAnswerPublished(MapDataClient.latestPublished(fields));
+  const published = MapDataClient.latestPublished(fields);
+  renderAnswerPublished(published);
   $("#answerTestNotice").hidden = !fields.test;
   $("#saveAnswerData").disabled = state.answers.length !== 5 || !$("#answerConsent").checked;
-  $("#saveAnswerData").textContent = confirmed ? "公開済みの猫を確認する ↻" : "この猫をオープンデータにする ↗";
+  $("#saveAnswerData").textContent = confirmed ? "公開済みの猫を確認する ↻"
+    : published && !prior ? "今の入力で新しく公開する ↗" : "この猫をオープンデータにする ↗";
   $("#answerSaveStatus").dataset.state = confirmed ? "saved" : "unsaved";
-  $("#answerSaveStatus").textContent = confirmed
-    ? `前回、${fields.test ? "検証用の" : ""}保存と公開CSVへの反映を確認しました。公開番号：${prior.public_id}`
-    : prior ? "この端末に回答が残っています。共有先への保存をもう一度確認してください。" : "まだ共有先には保存していません。";
+  if (confirmed) {
+    $("#answerSaveStatus").textContent = `前回、${fields.test ? "検証用の" : ""}保存と公開CSVへの反映を確認しました。公開番号：${prior.public_id}`;
+  } else if (published) {
+    $("#answerSaveStatus").textContent = "公開済みの猫はCSVで確認できます。今の入力内容を新しく公開する場合は、同意して送信してください。";
+  } else {
+    $("#answerSaveStatus").textContent = prior ? "この端末に回答が残っています。共有先への保存をもう一度確認してください。" : "まだ共有先には保存していません。";
+  }
 }
 function renderAnswerPublished(receipt) {
   $("#answerPublishedReceipt").hidden = !receipt;
