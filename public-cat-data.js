@@ -1,6 +1,7 @@
 /* One explicitly consented cat per row. Never expose private collection records. */
 var PublicCatData=(function(){
   const SCHEMA='ieneko-public-cats-1.0',CONSENT='public-cat-ccby-v1';
+  const LEGACY_ATTRIBUTION='2026年度東京大学シビックテックデザイン学講座Team 1';
   const columns=['schema','data_kind','public_id','reference_cat_no','reference_cat_name','x','y','quadrant',...Array.from({length:5},(_,i)=>['a','b','c'].map(s=>`q${i+1}_${s}`)).flat(),'matatabi','churu','tower','license','attribution'];
   function project(records,references,verification=false){
     return records.filter(r=>r.consent===CONSENT&&Boolean(r.test)===verification&&r.public_id).map(r=>{
@@ -17,9 +18,14 @@ var PublicCatData=(function(){
     });
   }
   function envelope(cats,verification=false){return{ok:true,service:'ienekomap2',schema:SCHEMA,data_kind:verification?'verification':'responses',license:'CC-BY-4.0',attribution:OpenDataCore.TEAM,cats:validate(cats)};}
-  function csv(cats,verification=false){
+  function serializeCSV(cats,verification,attribution){
     const cell=v=>{let s=String(v??'');if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
-    return '\uFEFF'+[columns.join(','),...validate(cats).map(c=>[SCHEMA,verification?'verification':'responses',c.public_id,c.reference_cat_no,c.reference_cat_name,c.x,c.y,c.quadrant,...c.weights.flatMap(w=>w||['','','']),...[0,1,2].map(n=>c.supports.includes(n)?1:0),'CC-BY-4.0',OpenDataCore.TEAM].map(cell).join(','))].join('\r\n');
+    return '\uFEFF'+[columns.join(','),...validate(cats).map(c=>[SCHEMA,verification?'verification':'responses',c.public_id,c.reference_cat_no,c.reference_cat_name,c.x,c.y,c.quadrant,...c.weights.flatMap(w=>w||['','','']),...[0,1,2].map(n=>c.supports.includes(n)?1:0),'CC-BY-4.0',attribution].map(cell).join(','))].join('\r\n');
   }
-  return{SCHEMA,CONSENT,columns,project,validate,envelope,csv};
+  function csv(cats,verification=false){return serializeCSV(cats,verification,OpenDataCore.TEAM);}
+  function matchesCSV(text,cat,verification){
+    const actual=text.replace(/^\uFEFF/,'');
+    return [OpenDataCore.TEAM,LEGACY_ATTRIBUTION].some(attribution=>actual===serializeCSV([cat],verification,attribution).slice(1));
+  }
+  return{SCHEMA,CONSENT,columns,project,validate,envelope,csv,matchesCSV};
 })();

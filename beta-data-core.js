@@ -1,7 +1,8 @@
 /* Shared contract for the explicitly synthetic five-town beta dataset. */
 (function(root){
   'use strict';
-  const SCHEMA='ieneko-five-towns-beta-1',KIND='synthetic_beta',TEAM='2026年度東京大学シビックテックデザイン学講座Team 1';
+  const SCHEMA='ieneko-five-towns-beta-1',KIND='synthetic_beta',TEAM='家猫プロジェクト';
+  const LEGACY_ATTRIBUTION='2026年度東京大学シビックテックデザイン学講座Team 1';
   const FIELDS=['schema','data_kind','sample_id','town_id','town_name','prefecture','municipality','x','y','quadrant','reference_cat_no','reference_cat_name',...Array.from({length:5},(_,q)=>['a','b','c'].map(k=>`q${q+1}_${k}`)).flat(),'support_matatabi','support_churu','support_tower','license','attribution'];
   function csv(records){return '\uFEFF'+[FIELDS,...records.map(r=>FIELDS.map(k=>r[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n')+'\r\n';}
   function validate(records,towns){
@@ -13,8 +14,10 @@
       ids.add(r.sample_id);
       for(let q=1;q<=5;q++){const w=['a','b','c'].map(k=>Number(r[`q${q}_${k}`]));if(w.some(v=>!Number.isFinite(v)||v<0||v>1)||Math.abs(w.reduce((a,b)=>a+b,0)-1)>1e-8)throw Error('beta_weights_invalid');}
       if(!['x','y'].every(k=>Number.isFinite(Number(r[k]))&&Number(r[k])>=0&&Number(r[k])<=10)||![0,1,2,3].includes(Number(r.quadrant)))throw Error('beta_point_invalid');
-      if(!['support_matatabi','support_churu','support_tower'].every(k=>[0,1].includes(Number(r[k])))||r.license!=='CC BY 4.0'||r.attribution!==TEAM)throw Error('beta_metadata_invalid');
-      return Object.fromEntries(FIELDS.map(k=>[k,r[k]]));
+      if(!['support_matatabi','support_churu','support_tower'].every(k=>[0,1].includes(Number(r[k])))||r.license!=='CC BY 4.0'||![TEAM,LEGACY_ATTRIBUTION].includes(r.attribution))throw Error('beta_metadata_invalid');
+      const clean=Object.fromEntries(FIELDS.map(k=>[k,r[k]]));
+      clean.attribution=TEAM;
+      return clean;
     });
   }
   function weights(r){return Array.from({length:5},(_,q)=>['a','b','c'].map(k=>Number(r[`q${q+1}_${k}`])));}

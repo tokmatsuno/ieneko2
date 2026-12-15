@@ -1,6 +1,6 @@
 /* Anonymous response aggregation shared with the collection service. */
 var OpenDataCore=(function(){
-  const SCHEMA='ieneko-opendata-1.0',K=5,TEAM='2026年度東京大学シビックテックデザイン学講座Team 1';
+  const SCHEMA='ieneko-opendata-1.0',K=5,TEAM='家猫プロジェクト';
   function normalizeWeights(value){if(value===null)return null;if(!Array.isArray(value)||value.length!==3||value.some(v=>typeof v!=='number'||!Number.isFinite(v)||v<0||v>1.000001))throw Error('回答の配分が正しくありません。');const sum=value.reduce((a,b)=>a+b,0);if(sum<.999||sum>1.001)throw Error('回答の配分は合計100%にしてください。');return value.map(v=>v/sum);}
   function grid(lat,lon){if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<20||lat>46||lon<122||lon>154)throw Error('地図上で日本国内の活動地域を選んでください。');return{lat:Math.round((Math.floor(lat*100)/100+.005)*1000)/1000,lon:Math.round((Math.floor(lon*100)/100+.005)*1000)/1000};}
   function record(input,anchors,now=new Date()){

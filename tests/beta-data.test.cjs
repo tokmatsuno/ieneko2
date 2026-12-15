@@ -6,10 +6,14 @@ assert.equal(data.records.length,90);assert.equal(data.towns.length,5);assert.eq
 for(const t of data.towns){const records=data.records.filter(r=>r.town_id===t.id);assert.equal(records.length,18);assert(t.name.includes('仮想'));assert(t.source.startsWith('https://'));assert.equal(model.parse(read(`ienekomap2/beta/data/${t.id}-synthetic.csv`)).length,18);}
 for(const r of data.records){const p=model.point(core.weights(r),quests),ref=model.nearest(p,cats);assert(Math.abs(p.x-r.x)<=1e-6);assert(Math.abs(p.y-r.y)<=1e-6);assert.equal(r.quadrant,(p.y>=5?2:0)+(p.x>=5?1:0));assert.equal(r.reference_cat_no,ref.no);assert.equal(r.reference_cat_name,ref.name);assert(!('record_id'in r));assert(!('name'in r));}
 assert.equal(model.parse(core.csv(data.records)).length,90);assert.equal(core.csv(data.records),read('ienekomap2/beta/data/ieneko-five-towns-synthetic.csv'));
-const headers=[...core.FIELDS].reverse(),rows=Object.fromEntries(data.towns.map(t=>[t.sheet,[headers,...data.records.filter(r=>r.town_id===t.id).map(r=>headers.map(k=>r[k]))]])),reads=[];
+const legacyAttribution='2026年度東京大学シビックテックデザイン学講座Team 1';
+assert.equal(data.attribution,'家猫プロジェクト');
+assert(data.records.every(row=>row.attribution==='家猫プロジェクト'));
+const headers=[...core.FIELDS].reverse(),rows=Object.fromEntries(data.towns.map(t=>[t.sheet,[headers,...data.records.filter(r=>r.town_id===t.id).map(r=>headers.map(k=>k==='attribution'?legacyAttribution:r[k]))]])),reads=[];
 const server=vm.createContext({console,SpreadsheetApp:{openById:id=>{assert.equal(id,sheetConfig.spreadsheet_id,'beta only reads its separate public book');return{getSheetByName:name=>{reads.push(name);const values=rows[name];return values?{getLastRow:()=>values.length,getRange:()=>({getValues:()=>values.map(row=>row.slice())})}:null;}};}},ContentService:{MimeType:{CSV:'csv',JSON:'json',JAVASCRIPT:'js'},createTextOutput:text=>({text,toString(){return this.text;},setMimeType(mime){this.mime=mime;return this;},downloadAsFile(name){this.filename=name;return this;}})},legacyDoGet:()=> 'legacy',legacyDoPost:()=> 'legacy'});
 vm.runInContext(read('gas/IenekoMap2.gs'),server);const get=p=>server.map2Get_({parameter:p});
 const live=JSON.parse(get({mode:'beta'}));assert.equal(live.source,'google_sheets');assert.equal(live.records.length,90);assert.deepEqual(live.records,data.records);assert.equal(live.counts.length,5);assert(live.counts.every(c=>c.n===18));assert(reads.every(n=>n.includes('仮想')));
+assert.equal(live.attribution,'家猫プロジェクト');
 const csv=get({mode:'beta-csv'});assert.equal(csv.mime,'csv');assert.equal(csv.text,core.csv(data.records));assert(csv.filename.includes('synthetic'));
 assert.equal(model.parse(get({mode:'beta-csv',town:'asakusa'}).text).length,18);assert.equal(JSON.parse(get({mode:'beta',sample_id:data.records[0].sample_id})).records.length,1);
 assert.equal(JSON.parse(get({mode:'beta',town:'responses'})).ok,false);

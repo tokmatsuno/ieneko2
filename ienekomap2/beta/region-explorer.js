@@ -62,6 +62,7 @@
   $('#regionLogState').value='planned';$('#regionLogParticipants').value='';$('#regionLogParticipants').disabled=true;
   $('#regionLogDate').value=new Date().toISOString().slice(0,10);$('#regionLogTool').value=idea.tool;
   $('#regionLogActivity').value=idea.title;$('#regionLogObservation').value='5つのまちの仮想案を参考にした検討案（実施実績ではありません）。'+idea.note;
+  if(!$('#regionLogAttribution').value.trim())$('#regionLogAttribution').value=BetaDataCore.TEAM;
   $('#regionLogPlace').value='';$('#regionLogSource').value=new URL('#neighbors',location.href).href;$('#regionLogConsent').checked=false;
   $('#regionLogForm').closest('details').open=true;$('#regionLogForm').scrollIntoView({block:'start'});$('#regionLogActivity').focus({preventScroll:true});
   $('#regionLogFeedback').textContent=byCode(selected).name+'で試す案として入力しました。内容を確認し、記録してください。まだ保存していません。';

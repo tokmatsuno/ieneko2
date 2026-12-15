@@ -2,7 +2,7 @@
   "schema": "ieneko-public-cats-1.0",
   "version": "2.11",
   "license": "https://creativecommons.org/licenses/by/4.0/",
-  "attribution": "2026年度東京大学シビックテックデザイン学講座Team 1",
+  "attribution": "家猫プロジェクト",
   "unit": "One explicitly consented cat per CSV row; available from the first cat, no minimum group size.",
   "consent": "public-cat-ccby-v1. Earlier aggregate-only consent is excluded.",
   "csv_api": "config.js openDataUrl + ?api=ieneko2&mode=csv",

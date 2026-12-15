@@ -1,6 +1,6 @@
 {
   "retrieved_at": "2026-11-02",
-  "processing_by": "2026年度東京大学シビックテックデザイン学講座Team 1",
+  "processing_by": "家猫プロジェクト",
   "datasets": [
     {
       "id": "sociallife2021",
@@ -15,7 +15,7 @@
       "limitations": "好きな人の割合ではありません。複数の活動は重複します。2021年は感染症流行期で、現在や個別の町内会の実施率を示しません。",
       "license": "公共データ利用規約（第1.0版）に準拠。数値・簡単な表等は自由利用。",
       "license_url": "https://www.stat.go.jp/info/riyou.html",
-      "attribution": "令和3年社会生活基本調査結果（総務省統計局）を加工してTeam 1が作成",
+      "attribution": "令和3年社会生活基本調査結果（総務省統計局）を加工して家猫プロジェクトが作成",
       "files": [
         {"name": "sociallife-2021-hobbies.xlsx", "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000032262797", "sheet": "A00400", "released": "2022-12-14"},
         {"name": "sociallife-2021-volunteer.xlsx", "url": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000032262795", "sheet": "A00200", "released": "2022-12-14"}
@@ -33,7 +33,7 @@
       "limitations": "全国の回答分布です。特定の町内会や家猫タイプの希望を推定するものではありません。速報と混ぜず、2026年3月4日掲載の確報を使用。",
       "license": "公共データ利用規約（第1.0版）。出典・原典URL・加工の明示。",
       "license_url": "https://survey.gov-online.go.jp/terms/",
-      "attribution": "内閣府『社会意識に関する世論調査（2025年10月調査）』を加工してTeam 1が作成",
+      "attribution": "内閣府『社会意識に関する世論調査（2025年10月調査）』を加工して家猫プロジェクトが作成",
       "files": [
         {"name": "PR0706007.csv", "url": "https://survey.gov-online.go.jp/assets/r07/r07-shakai/PR0706007.csv", "released": "2026-03-04"},
         {"name": "PR0706008.csv", "url": "https://survey.gov-online.go.jp/assets/r07/r07-shakai/PR0706008.csv", "released": "2026-03-04"}
@@ -51,7 +51,7 @@
       "limitations": "インターネット調査の集計です。満足・不満に影響すると回答した項目で、施策の効果や因果関係ではありません。平均0〜10点と割合を混同しません。",
       "license": "公共データ利用規約（第1.0版）。第三者権利のある図版等は対象外。数値表を使用。",
       "license_url": "https://www.cao.go.jp/notice/rule.html",
-      "attribution": "内閣府『満足度・生活の質に関する調査2026』を加工してTeam 1が作成",
+      "attribution": "内閣府『満足度・生活の質に関する調査2026』を加工して家猫プロジェクトが作成",
       "files": [
         {"name": "satisfaction-2026-simple.xlsx", "url": "https://www5.cao.go.jp/keizai2/wellbeing/manzoku/file/simpletab2026.xlsx", "sheet": "n%表"},
         {"name": "satisfaction-2026-charts.xlsx", "url": "https://www5.cao.go.jp/keizai2/wellbeing/manzoku/file/data2026.xlsx", "sheet": "d1-10"}

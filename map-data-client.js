@@ -33,7 +33,7 @@ var MapDataClient=(function(){
   }
   async function confirmPublicCSV(cat,verification){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
-    try{const response=await fetch(publicCSV(cat.public_id,verification),{mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('csv_unavailable');const actual=(await response.text()).replace(/^\uFEFF/,'');if(actual!==PublicCatData.csv([cat],verification).replace(/^\uFEFF/,''))throw Error('csv_mismatch');}
+    try{const response=await fetch(publicCSV(cat.public_id,verification),{mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('csv_unavailable');if(!PublicCatData.matchesCSV(await response.text(),cat,verification))throw Error('csv_mismatch');}
     catch{throw Error('保存済みですが、公開CSVの内容を確認できていません。同じ回答で再確認してください。');}finally{clearTimeout(timer);}
   }
   async function submit(record){

@@ -11,10 +11,12 @@ assert.equal(JSON.parse(get({mode:'cats'})).cats.length,0,'Old aggregate-only co
 const input={...fields,id:'new-public-response-record',consent:'public-cat-ccby-v1'};
 assert.equal(post(input).accepted,true);
 const dataset=JSON.parse(get({mode:'cats'}));assert.equal(dataset.cats.length,1,'One consented cat must be public without waiting for five');
+assert.equal(dataset.attribution,'家猫プロジェクト');
 const cat=dataset.cats[0];assert.notEqual(cat.public_id,input.id);assert.equal(cat.weights.length,5);
 for(const key of ['id','record_id','region','event','grid','lat','lon','month','name','playerId','consent','test'])assert.equal(key in cat,false,`Private field ${key} leaked`);
 const output=get({mode:'csv'}),rows=c.window.JourneyModel.parse(output.text);
 assert.equal(output.mime,'csv');assert.equal(output.filename,'ieneko-cats.csv');assert.equal(rows.length,1);assert.equal(rows[0].public_id,cat.public_id);assert.equal(rows[0].license,'CC-BY-4.0');assert.equal(+rows[0].q1_b,.6);assert.equal(rows[0].q3_a,'');
+assert.equal(rows[0].attribution,'家猫プロジェクト');
 assert(!output.text.includes(input.id));assert(!output.text.includes('private-event'));assert(!output.text.includes('139.755'));
 post(input);assert.equal(JSON.parse(get({mode:'cats'})).cats.length,1,'Retry must not add another public cat');
 const receipt=JSON.parse(get({mode:'receipt',id:input.id}));assert.equal(receipt.published,true);assert.equal(receipt.public_id,cat.public_id);
@@ -22,5 +24,6 @@ post({...input,id:'verification-public-record',test:true});assert.equal(JSON.par
 const proof=JSON.parse(get({mode:'cats',proof:'1'}));assert.equal(proof.cats.length,1);assert.equal(proof.data_kind,'verification');assert.equal(get({mode:'csv',proof:'1'}).filename,'ieneko-cats-verification.csv');
 assert.equal(JSON.parse(get({mode:'cats',public_id:cat.public_id})).cats.length,1);assert.equal(JSON.parse(get({mode:'cats',public_id:'not-found'})).cats.length,0);
 assert.equal(JSON.parse(get({mode:'aggregate'})).groups.length,0,'Regional aggregation retains its minimum group size');
+assert.equal(JSON.parse(get({mode:'aggregate'})).attribution,'家猫プロジェクト');
 assert.equal(JSON.parse(get({mode:'health'})).public_cat_schema,'ieneko-public-cats-1.0');
 console.log('PASS: one cat per public CSV row, direct CSV filename and license, explicit new consent, private field exclusion, stable public ID, retry, verification separation and legacy aggregate privacy.');

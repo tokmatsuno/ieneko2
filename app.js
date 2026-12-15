@@ -259,12 +259,12 @@ function showScreen(id) {
   if (id === "cats") renderCats($("#catSearch").value);
   if (id === "home" && state.answers.length) setPose(".hero-cat","hello");
   document.title = {
-    home: "家猫の冒険 | あなたのペースで、まちとつながる。",
-    journey: `第${state.step + 1}地点 | 家猫の冒険`,
-    complete: "今日の家猫カード | 家猫の冒険",
-    world: "みんなの世界 | 家猫の冒険",
-    cats: "100匹の家猫図鑑 | 家猫の冒険",
-    research: "研究とデータ | 家猫の冒険",
+    home: "家猫プロジェクト | あなたのペースで、まちとつながる。",
+    journey: `第${state.step + 1}地点 | 家猫プロジェクト`,
+    complete: "今日の家猫カード | 家猫プロジェクト",
+    world: "みんなの世界 | 家猫プロジェクト",
+    cats: "100匹の家猫図鑑 | 家猫プロジェクト",
+    research: "研究とデータ | 家猫プロジェクト",
   }[id];
   window.scrollTo({ top: 0, behavior: "instant" });
   if (resultAnchor && id === "complete") {
@@ -811,6 +811,10 @@ function renderAnswerSaveState() {
   }
 }
 function renderAnswerPublished(receipt) {
+  $("#answerPublicationSummary").textContent = receipt
+    ? (receipt.test ? "公開確認済み（検証用）" : "公開確認済み")
+    : "この端末には、この診断の公開確認がありません。";
+  $("#answerPublishStart").hidden = Boolean(receipt);
   $("#answerPublishedReceipt").hidden = !receipt;
   $("#answerPublicId").textContent = receipt?.public_id || "";
   renderDeviceTime("#answerConfirmedAt", receipt?.confirmedAt);
@@ -831,6 +835,8 @@ async function saveAnswerData(e) {
   const fields = answerCollectionFields(), controls = [...$("#answerCollection").elements];
   answerSaving = true;
   controls.forEach(input => { input.disabled = true; });
+  $("#answerPublishStart").disabled = true;
+  $("#answerPublicationSummary").textContent = "この猫の保存と公開を確認しています…";
   $("#saveAnswerData").textContent = "保存を確認しています…";
   $("#answerSaveStatus").dataset.state = "pending";
   $("#answerSaveStatus").textContent = "Googleスプレッドシートへの保存と、公開CSVへの反映を確認しています…";
@@ -843,12 +849,16 @@ async function saveAnswerData(e) {
     $("#saveAnswerData").textContent = "公開済みの猫を確認する ↻";
     renderAnswerPublished(accepted);
   } catch (error) {
+    $("#answerPublicationSummary").textContent = MapDataClient.latestPublished(fields)
+      ? "前回の公開確認は下に表示しています。今回の確認結果は送信欄をご覧ください。"
+      : "この猫の公開を確認できませんでした。送信欄のメッセージをご覧ください。";
     $("#answerSaveStatus").dataset.state = "error";
     $("#answerSaveStatus").textContent = error.message;
     $("#saveAnswerData").textContent = "同じ回答をもう一度保存する ↻";
   } finally {
     answerSaving = false;
     controls.forEach(input => { input.disabled = false; });
+    $("#answerPublishStart").disabled = false;
     $("#saveAnswerData").disabled = !$("#answerConsent").checked;
     if (JSON.stringify(fields) !== JSON.stringify(answerCollectionFields())) renderAnswerSaveState();
   }
@@ -981,6 +991,11 @@ async function init() {
     if (new URLSearchParams(location.search).get("test") === "1") url.searchParams.set("test", "1");
     if ($("#answerEvent").value) url.searchParams.set("event", $("#answerEvent").value);
     link.href = url.href;
+  });
+  $("#answerPublishStart").addEventListener("click", () => {
+    $("#answerCollection").closest("details").open = true;
+    $("#answerConsent").focus({preventScroll:true});
+    $("#answerCollectionTitle").scrollIntoView({block:"start"});
   });
   $("#answerCollection").addEventListener("submit", saveAnswerData);
   $("#answerCollection").addEventListener("change", renderAnswerSaveState);
