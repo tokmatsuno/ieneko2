@@ -771,13 +771,29 @@ function answerCollectionFields() {
 function renderAnswerSaveState() {
   if (answerSaving) return;
   const fields = answerCollectionFields(), prior = MapDataClient.previous(fields);
+  const confirmed = prior?.synced && prior.published && prior.public_id;
+  renderAnswerPublished(MapDataClient.latestPublished(fields));
   $("#answerTestNotice").hidden = !fields.test;
   $("#saveAnswerData").disabled = state.answers.length !== 5 || !$("#answerConsent").checked;
-  $("#saveAnswerData").textContent = prior?.published ? "公開済みの猫を確認する ↻" : "この猫をオープンデータにする ↗";
-  $("#answerSaveStatus").dataset.state = prior?.synced ? "saved" : "unsaved";
-  $("#answerSaveStatus").textContent = prior?.synced
+  $("#saveAnswerData").textContent = confirmed ? "公開済みの猫を確認する ↻" : "この猫をオープンデータにする ↗";
+  $("#answerSaveStatus").dataset.state = confirmed ? "saved" : "unsaved";
+  $("#answerSaveStatus").textContent = confirmed
     ? `前回、${fields.test ? "検証用の" : ""}保存と公開CSVへの反映を確認しました。公開番号：${prior.public_id}`
     : prior ? "この端末に回答が残っています。共有先への保存をもう一度確認してください。" : "まだ共有先には保存していません。";
+}
+function renderAnswerPublished(receipt) {
+  $("#answerPublishedReceipt").hidden = !receipt;
+  $("#answerPublicId").textContent = receipt?.public_id || "";
+  const url = receipt ? MapDataClient.publicCSV(receipt.public_id, receipt.test) : "";
+  document.querySelectorAll("[data-answer-published-csv]").forEach(link => {
+    link.hidden = !url;
+    if (url) {
+      link.href = url;
+      link.textContent = receipt.test ? "この猫1匹の検証用CSVを開く ↗" : "この猫1匹の公開CSVを開く ↗";
+    } else {
+      link.removeAttribute("href");
+    }
+  });
 }
 async function saveAnswerData(e) {
   e.preventDefault();
@@ -795,7 +811,7 @@ async function saveAnswerData(e) {
       ? "検証用シートへの保存と、検証用CSVへの反映を確認しました。"
       : "Googleスプレッドシートへの保存と、公開CSVへの反映を確認しました。この猫がCSVの1行になりました。") + ` 公開番号：${accepted.public_id}`;
     $("#saveAnswerData").textContent = "公開済みの猫を確認する ↻";
-    $("#answerPublishedCSV").hidden=false;
+    renderAnswerPublished(accepted);
   } catch (error) {
     $("#answerSaveStatus").dataset.state = "error";
     $("#answerSaveStatus").textContent = error.message;

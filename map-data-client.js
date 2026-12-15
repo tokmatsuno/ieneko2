@@ -28,9 +28,12 @@ var MapDataClient=(function(){
       script.onerror=()=>{clean();reject(Error('共有先につながりませんでした。'));};script.src=u.href;document.head.append(script);
     });
   }
+  function publicCSV(publicId,verification){
+    return endpoint({mode:'csv',public_id:publicId,...(verification?{proof:'1'}:{})}).href;
+  }
   async function confirmPublicCSV(cat,verification){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
-    try{const response=await fetch(endpoint({mode:'csv',public_id:cat.public_id,...(verification?{proof:'1'}:{})}).href,{mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('csv_unavailable');const actual=(await response.text()).replace(/^\uFEFF/,'');if(actual!==PublicCatData.csv([cat],verification).replace(/^\uFEFF/,''))throw Error('csv_mismatch');}
+    try{const response=await fetch(publicCSV(cat.public_id,verification),{mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('csv_unavailable');const actual=(await response.text()).replace(/^\uFEFF/,'');if(actual!==PublicCatData.csv([cat],verification).replace(/^\uFEFF/,''))throw Error('csv_mismatch');}
     catch{throw Error('保存済みですが、公開CSVの内容を確認できていません。同じ回答で再確認してください。');}finally{clearTimeout(timer);}
   }
   async function submit(record){
@@ -44,12 +47,19 @@ var MapDataClient=(function(){
     }if(i<2)await new Promise(r=>setTimeout(r,700));}
     throw Error('共有先への保存を確認できませんでした。この端末には残しています。');
   }
-  function signature(fields){return JSON.stringify([fields.weights?.map(w=>w?.map(n=>Number(n.toFixed(12)))??null),String(fields.region||'').trim(),String(fields.event||'').trim(),fields.grid||null,[...new Set(fields.supports||[])].sort(),fields.test===true,fields.consent]);}
+  function diagnosis(fields){
+    return [fields.weights?.map(w=>w?.map(n=>Number(n.toFixed(12)))??null),fields.test===true,fields.consent];
+  }
+  function signature(fields){return JSON.stringify([diagnosis(fields),String(fields.region||'').trim(),String(fields.event||'').trim(),fields.grid||null,[...new Set(fields.supports||[])].sort()]);}
   function previous(fields){return local().find(r=>signature(r)===signature(fields));}
+  function latestPublished(fields){
+    const key=JSON.stringify(diagnosis(fields));
+    return local().reverse().find(r=>r.synced&&r.published&&r.public_id&&JSON.stringify(diagnosis(r))===key);
+  }
   async function contribute(fields,anchors){
     const prior=previous(fields),record=OpenDataCore.record({...fields,id:prior?.id||crypto.randomUUID()},anchors);
-    save({...record,synced:prior?.synced||false});
+    if(!prior)save({...record,synced:false});
     const accepted=await submit(record);save({...accepted,confirmedAt:Date.now()});return accepted;
   }
-  return{local,save,get,submit,contribute,previous,endpoint};
+  return{local,save,get,submit,contribute,previous,latestPublished,endpoint,publicCSV};
 })();

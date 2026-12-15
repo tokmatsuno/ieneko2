@@ -10,7 +10,21 @@ for(const name of ['opendata-core.js','public-cat-data.js','map-data-client.js']
 const fields={weights:Array.from({length:5},()=>[0,1,0]),region:'',event:'',grid:null,supports:[1],consent:'public-cat-ccby-v1',test:true},anchors=Array.from({length:5},()=>[[1,1],[5,5],[9,9]]),api=ctx.MapDataClient;
 (async()=>{
   let result=await api.contribute(fields,anchors);assert.equal(result.published,true);assert.equal(result.public_id,'separate-public-cat');assert.equal(result.synced,true);
+  const confirmedAt=api.previous(fields).confirmedAt;
+  const withoutOptionalFields={...fields,supports:[],region:'日吉'};
+  assert.equal(api.previous(withoutOptionalFields),undefined);
+  assert.equal(api.latestPublished(withoutOptionalFields).public_id,result.public_id);
+  assert.equal(api.latestPublished({...fields,test:false}),undefined);
+  assert.equal(api.latestPublished({...fields,weights:Array.from({length:5},()=>[1,0,0])}),undefined);
+  const individualUrl=new URL(api.publicCSV(result.public_id,result.test));
+  assert.equal(individualUrl.searchParams.get('public_id'),result.public_id);
+  assert.equal(individualUrl.searchParams.get('mode'),'csv');
+  assert.equal(individualUrl.searchParams.get('proof'),'1');
+  assert.equal(individualUrl.searchParams.has('id'),false);
+  assert.equal(new URL(api.publicCSV(result.public_id,false)).searchParams.has('proof'),false);
   csvBad=true;await assert.rejects(api.contribute(fields,anchors),/公開CSVの内容/);
+  assert.equal(api.previous(fields).public_id,result.public_id);
+  assert.equal(api.latestPublished(fields).confirmedAt,confirmedAt);
   csvBad=false;exposeCat=false;await assert.rejects(api.contribute(fields,anchors),/公開CSVへの反映/);
   exposeCat=true;result=await api.contribute(fields,anchors);assert.equal(result.id,'private-client-record');assert.equal(posts,4);
   assert.equal(api.previous({...fields,consent:'aggregate-ccby-v1'}),undefined,'A previous aggregate consent cannot publish an individual cat');

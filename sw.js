@@ -1,5 +1,5 @@
-const CACHE='ieneko-shell-v2.25';
-const SHELL=['./','./index.html','./app.css?v=2.25','./appearance.css?v=2.25&r=4','./card-social.css?v=2.25','./dist/ieneko-app-icon.svg'];
+const CACHE='ieneko-shell-v2.26';
+const SHELL=['./','./index.html','./app.css?v=2.26','./appearance.css?v=2.26&r=4','./card-social.css?v=2.26','./dist/ieneko-app-icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ieneko-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
