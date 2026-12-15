@@ -59,7 +59,10 @@ var MapDataClient=(function(){
   async function contribute(fields,anchors){
     const prior=previous(fields),record=OpenDataCore.record({...fields,id:prior?.id||crypto.randomUUID()},anchors);
     if(!prior)save({...record,synced:false});
-    const accepted=await submit(record);save({...accepted,confirmedAt:Date.now()});return accepted;
+    const accepted=await submit(record);
+    const confirmed={...accepted,confirmedAt:Date.now()};
+    save(confirmed);
+    return confirmed;
   }
   return{local,save,get,submit,contribute,previous,latestPublished,endpoint,publicCSV};
 })();

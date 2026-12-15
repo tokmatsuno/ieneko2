@@ -90,6 +90,7 @@ const state = {
   step: 0,
   answers: [],
   answerPoints: [],
+  diagnosedAt: null,
   kids: false,
   playerId: "",
   optedIn: false,
@@ -197,6 +198,9 @@ function loadState() {
         state.answerPoints.push(AnswerInput.savedPoints(saved.answerPoints?.[i],answer));
       }
     }
+    if (state.answers.length === 5 && Number.isSafeInteger(saved.diagnosedAt)) {
+      state.diagnosedAt = saved.diagnosedAt;
+    }
     state.step = Math.max(
       0,
       Math.min(state.answers.length, Number(saved.step) || 0, 4),
@@ -283,6 +287,7 @@ function startJourney() {
   state.step = 0;
   state.answers = [];
   state.answerPoints = [];
+  state.diagnosedAt = null;
   state.cardPose = "";
   feedbackOpen = false;
   $("#journey").classList.remove("is-feedback");
@@ -462,6 +467,7 @@ function confirmAnswer(value, record = true) {
   if (record) {
     state.cardPose = "";
     state.answerPoints[state.step]=value===selectedChoice&&!scoreApproximate&&AnswerInput.score(answerScores).ok?answerScores.slice():null;
+    if (state.answers.length === 5) state.diagnosedAt = Date.now();
   }
   persist();
   feedbackOpen = true;
@@ -627,6 +633,7 @@ function renderCats(query = "") {
 function renderComplete() {
   const c = chooseCat();
   if (!c) return;
+  renderDeviceTime("#answerDiagnosedAt", state.diagnosedAt);
   renderAnswerSaveState();
   const p = journeyPoint(), look = cardAppearance(), pose = look.finalPose;
   document.body.dataset.atelier = look.theme.key;
@@ -757,6 +764,22 @@ function setAtlas(on) {
   $("#atlasTab").setAttribute("aria-pressed", String(on));
 }
 let answerSaving = false;
+function renderDeviceTime(selector, timestamp) {
+  const time = $(selector);
+  const date = new Date(timestamp);
+  const available = Number.isSafeInteger(timestamp) && timestamp > 0 && Number.isFinite(date.getTime());
+  time.parentElement.hidden = !available;
+  if (!available) {
+    time.removeAttribute("datetime");
+    time.textContent = "";
+    return;
+  }
+  time.dateTime = date.toISOString();
+  time.textContent = date.toLocaleString("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit",
+  });
+}
 function answerCollectionFields() {
   return {
     weights: state.answers.map(a => JourneyModel.weights(a)),
@@ -790,6 +813,7 @@ function renderAnswerSaveState() {
 function renderAnswerPublished(receipt) {
   $("#answerPublishedReceipt").hidden = !receipt;
   $("#answerPublicId").textContent = receipt?.public_id || "";
+  renderDeviceTime("#answerConfirmedAt", receipt?.confirmedAt);
   const url = receipt ? MapDataClient.publicCSV(receipt.public_id, receipt.test) : "";
   document.querySelectorAll("[data-answer-published-csv]").forEach(link => {
     link.hidden = !url;

@@ -11,6 +11,9 @@ const fields={weights:Array.from({length:5},()=>[0,1,0]),region:'',event:'',grid
 (async()=>{
   let result=await api.contribute(fields,anchors);assert.equal(result.published,true);assert.equal(result.public_id,'separate-public-cat');assert.equal(result.synced,true);
   const confirmedAt=api.previous(fields).confirmedAt;
+  assert.equal(result.confirmedAt,confirmedAt);
+  assert.ok(confirmedAt>0);
+  assert.equal(record.confirmedAt,undefined);
   const withoutOptionalFields={...fields,supports:[],region:'日吉'};
   assert.equal(api.previous(withoutOptionalFields),undefined);
   assert.equal(api.latestPublished(withoutOptionalFields).public_id,result.public_id);
