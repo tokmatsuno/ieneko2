@@ -4,7 +4,11 @@
 
 公開アプリ: https://tokmatsuno.github.io/ieneko2/
 
-## 現在のバージョン: ver2.30
+## 現在のバージョン: ver2.31
+
+[自分の家猫](https://tokmatsuno.github.io/ieneko2/my-cats.html) は同じブラウザに最大24匹の名刺と外見を保存します。既存の猫はタイプと保存時のポーズを表示します。個別の公開手続きは別です。
+
+### ver2.30
 
 [みんなの家猫](https://tokmatsuno.github.io/ieneko2/gallery.html) は個別公開に同意した本番の猫を12匹ずつ表示します。画像は公開された配分と座標から再描画します。名刺の編集内容や端末に保存済みのコレクションは送信しません。
 

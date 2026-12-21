@@ -11,7 +11,7 @@
   }
   function suggestFields(){const c=model();for(const [id,name] of [['cardInvitation','invitation'],['cardContribution','contribution'],['cardPlace','place']])$('#'+id).placeholder=c[name];}
   function model(){const track=saved.favoriteTrack&&window.DJCore?.byId(window.IENEKO_PLAYLIST,saved.favoriteTrack);return core.create({...current,saved,track});}
-  function lock(){for(const id of ['shareCardImage','downloadCard','downloadInstagram','copyCardCaption'])$('#'+id).disabled=true;for(const id of ['shareCardLine','shareCardFacebook'])$('#'+id).setAttribute('aria-disabled','true');}
+  function lock(){for(const id of ['shareCardImage','downloadCard','downloadInstagram','copyCardCaption','keepCat'])$('#'+id).disabled=true;for(const id of ['shareCardLine','shareCardFacebook'])$('#'+id).setAttribute('aria-disabled','true');}
   function invalidate(){revision++;cache=null;lock();$('#cardPreview').dataset.ready='pending';}
   async function prepare(){
     if(!current)return;const token=++revision;cache=null;lock();$('#cardPreview').dataset.ready='pending';$('#cardBuildStatus').textContent='名刺カードを仕上げています…';
@@ -20,8 +20,24 @@
     try{
       const art=await CatStudio.render(current.look,current.look.finalPose),result=await CardRenderer.render(card,art);if(token!==revision)return;
       cache={...result,art,card};const prior=url;url=URL.createObjectURL(result.blob);$('#cardPreview').src=url;$('#cardPreview').alt=$('#cardIdentitySummary').textContent;$('#cardPreview').dataset.ready='true';if(prior)URL.revokeObjectURL(prior);
-      $('#finishedCard').style.setProperty('--card-ink',current.look.theme.ink);$('#finishedCard').style.setProperty('--card-gold',current.look.theme.gold);$('#cardBuildStatus').textContent='この画像を、そのまま保存・共有できます。';for(const id of ['shareCardImage','downloadCard','downloadInstagram','copyCardCaption'])$('#'+id).disabled=false;for(const id of ['shareCardLine','shareCardFacebook'])$('#'+id).setAttribute('aria-disabled','false');
+      $('#finishedCard').style.setProperty('--card-ink',current.look.theme.ink);$('#finishedCard').style.setProperty('--card-gold',current.look.theme.gold);updateKeeper();for(const id of ['shareCardImage','downloadCard','downloadInstagram','copyCardCaption','keepCat'])$('#'+id).disabled=false;for(const id of ['shareCardLine','shareCardFacebook'])$('#'+id).setAttribute('aria-disabled','false');
     }catch{if(token===revision){$('#cardPreview').dataset.ready='error';$('#cardBuildStatus').textContent='カード画像を仕上げられませんでした。もう一度お試しください。';}}
+  }
+  function updateKeeper(){
+    let held=false;
+    try{held=window.CardCollection.has(localStorage,card.collectibleCode);}catch{}
+    $('#keepCat').textContent=held?'保存した名刺を更新':'自分の家猫に保存';
+    $('#cardBuildStatus').textContent=held?'同じ診断の名刺をこのブラウザに保存済みです。':'このブラウザだけに保存します。公開はされません。';
+  }
+  function keep(){
+    if(!cache)return;
+    try{
+      window.CardCollection.save(localStorage,cache.card,undefined,current.look);
+      updateKeeper();
+      $('#cardBuildStatus').textContent='「自分の家猫」に保存しました。公開はされません。';
+    }catch(err){
+      $('#cardBuildStatus').textContent=err.message==='shelf_full'?'24匹保存済みです。保存した猫を整理してからお試しください。':'保存できませんでした。ブラウザの保存設定や空き容量をご確認ください。';
+    }
   }
   function update(next){current=next;prepare();}
   function fileOf(value){return new File([value.blob],'ieneko-meishi.png',{type:'image/png'});}
@@ -39,6 +55,7 @@
   function init(){
     fillEditor();$('#cardEditor').addEventListener('input',edit);$('#cardLikeOptions').addEventListener('change',e=>{if($('#cardLikeOptions').querySelectorAll('input:checked').length>3){e.target.checked=false;status('好みは3つまで選べます。');}edit();});
     $('#cardProfileReset').addEventListener('click',()=>{saved=core.profile();persist();fillEditor();invalidate();prepare();document.dispatchEvent(new CustomEvent('ieneko:card-profile',{detail:{likes:[]}}));});
+    $('#keepCat').addEventListener('click',keep);
     $('#downloadCard').addEventListener('click',download);$('#downloadInstagram').addEventListener('click',instagram);$('#shareCardImage').addEventListener('click',share);$('#copyCardCaption').addEventListener('click',copy);$('#retryCard').addEventListener('click',prepare);
     for(const [selector,text] of [['#shareCardLine','LINEの共有画面を開きます。名刺画像を送りたい場合は「画像を共有」からLINEを選んでください。'],['#shareCardFacebook','Facebookでは猫タイプの紹介リンクを共有します。編集した名刺画像は「画像を保存」から投稿に添えられます。']])$(selector).addEventListener('click',e=>{if(!cache){e.preventDefault();status('最新のカードを仕上げています。少し待ってから共有できます。');}else status(text);});
     document.addEventListener('ieneko:favorite-track',e=>{saved.favoriteTrack=core.clean(e.detail.id,40);persist();prepare();status(saved.favoriteTrack?'選んだ一曲を、カードの会話のきっかけに添えました。':'カードに添えていた曲を外しました。');});

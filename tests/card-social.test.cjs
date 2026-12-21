@@ -20,6 +20,13 @@ const html=read('index.html');assert(!html.includes('id="cardFormat"'));assert(!
 for(const id of ['shareCardLine','shareCardFacebook','downloadInstagram'])assert(new RegExp('id="'+id+'"[^>]*aria-label=').test(html));assert(html.indexOf('id="discordCafe"')<html.indexOf('id="cardEditor"'));assert(html.includes('Discord 家猫カフェ'));assert(!html.includes('id="collectCard"'));assert.equal(html.split('href="gallery.html"').length,3);assert(html.includes('manifest.webmanifest'));assert.equal((html.match(/class="card-social-links"[\s\S]*?<\/div>/)||[''])[0].match(/<svg/g).length,3);assert(!html.includes('qrcode-generator.js'));
 assert(html.includes('<h1 id="completeTitle">今日の家猫。</h1>'));assert(html.includes('<summary>カードの内容を変える</summary>'));assert(html.includes('<summary>データを見る・公開する</summary>'));assert(html.includes('<summary><b>DJ IENEKO</b><span>今日の一曲を選ぶ</span></summary>'));assert(html.includes('<summary><b>旅の記録</b><span>5つの問いを見る</span></summary>'));assert(!html.includes('「はじめまして」を、<br />家猫の名刺に。'));
 const local=new Map(),storage={getItem:key=>local.get(key)||null,setItem:(key,value)=>local.set(key,value)};collection.save(storage,base,'2026-11-12T00:00:00.000Z');assert.equal(collection.load(storage)[0].code,base.collectibleCode);assert(collection.has(storage,base.collectibleCode));collection.remove(storage,base.collectibleCode);assert.equal(collection.load(storage).length,0);
+assert.equal(html.split('href="my-cats.html"').length,3);
+assert(html.includes('id="keepCat"'));
+const legacy={code:'IENEKO-001-CLASSIC',catNo:1,type:'旧版',pose:'hello',savedAt:'2026-11-12'};
+storage.setItem('ieneko2-digital-collection-v1',JSON.stringify([legacy]));
+for(let i=2;i<=24;i++)collection.save(storage,{...base,collectibleCode:'IENEKO-064-C'+i});
+assert.throws(()=>collection.save(storage,base),/shelf_full/);
+assert.deepEqual(collection.load(storage).at(-1),legacy);
 assert.equal(data.tracks.length,24);assert.equal(new Set(data.tracks.map(t=>t.id)).size,24);assert.equal(new Set(data.tracks.map(t=>t.youtube_id)).size,24);assert.equal(data.tracks.filter(t=>t.legacy).length,3);
 const allowed=new Set(['EarthWindandFireVEVO','PharrellWilliamsVEVO','CaroleKingVEVO','BillWithersVEVO','KatrinaTheWavesVEVO','つじあやの','Van Halen','Queen Official','Red Hot Chili Peppers','HIGHWAY STAR Official YouTube Channel','a-ha','TotoVEVO','TheBeatlesVEVO','The Beatles - Topic','Harold Faltermeyer - Topic','U2VEVO','StingVEVO','BonJoviVEVO','norahjonesVEVO','billyjoelVEVO','THE FIRST TAKE']);
 for(const t of data.tracks){assert.match(t.youtube_id,/^[\w-]{11}$/);assert.equal(t.source_url,dj.youtube(t));assert(allowed.has(t.channel),t.channel);assert(t.source_title);assert.equal(t.verified_on,'2026-11-12');assert.equal(new URL(dj.embed(t)).hostname,'www.youtube-nocookie.com');}

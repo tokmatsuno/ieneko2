@@ -18,3 +18,16 @@
 .collection-monogram{transform:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 
 #publicGallery{font-size:14px;min-height:44px;padding:10px 20px}
+.cat-shelves,.keep-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cat-shelves{gap:0;background:#fffaf0;border:1px solid #b4c6b9;border-radius:24px;width:fit-content;max-width:100%;align-self:center}
+.cat-shelves a{font-weight:700;color:#19463b;font-size:14px;padding:11px 16px;text-decoration:none}
+.cat-shelves a+a{border-left:1px solid #c8d7cd}
+.cat-shelves a:hover,.keep-row a:hover{text-decoration:underline}
+.keep-row{justify-content:space-between;margin-bottom:12px}
+.keep-row .button{flex:1;min-height:46px;padding:12px;font-size:14px}
+.keep-row .text-link,.public-cats-link{font-size:14px;padding:10px 0}
+details.card-share-box{padding:12px 16px;margin:0 0 12px;border-radius:14px}
+.card-share-box>summary{font-size:14px;font-weight:700;cursor:pointer;line-height:1.8}
+#installIeneko{margin:12px 0 0 10px;font-size:12px}
+#installStatus{font-size:12px}
+@media(max-width:420px){.keep-row{gap:8px}.keep-row .button,.keep-row .text-link{font-size:12px}.cat-shelves a{padding:11px 12px;font-size:13px}}
