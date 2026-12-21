@@ -1,5 +1,5 @@
 window.IENEKO_RELEASE = Object.freeze({
-  version: "2.31",
+  version: "2.32",
   team: "2026年度東京大学シビックテックデザイン学講座Team 1",
-  summary: "自分の家猫を保存して名刺を見返す",
+  summary: "家猫の匹数を表示。DJとカフェも新装",
 });

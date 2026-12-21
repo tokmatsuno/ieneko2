@@ -842,6 +842,7 @@ async function saveAnswerData(e) {
   $("#answerSaveStatus").textContent = "Googleスプレッドシートへの保存と、公開CSVへの反映を確認しています…";
   try {
     const accepted = await MapDataClient.contribute(fields, QUESTS.map(q => q.answers.map(a => [a.x, a.y])));
+    if (!accepted.test) document.dispatchEvent(new CustomEvent("ieneko:published", {}));
     $("#answerSaveStatus").dataset.state = "saved";
     $("#answerSaveStatus").textContent = (accepted.test
       ? "検証用シートへの保存と、検証用CSVへの反映を確認しました。"

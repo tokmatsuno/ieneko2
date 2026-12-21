@@ -33,6 +33,7 @@
     if(!cache)return;
     try{
       window.CardCollection.save(localStorage,cache.card,undefined,current.look);
+      document.dispatchEvent(new CustomEvent("ieneko:saved", {}));
       updateKeeper();
       $('#cardBuildStatus').textContent='「自分の家猫」に保存しました。公開はされません。';
     }catch(err){
