@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f9f6ed;color:#193f36;font:16px/1.75 system-ui,"Hiragino Kaku Gothic ProN",sans-serif}
+a{color:inherit;text-underline-offset:4px;font-weight:700}
+header,main{width:min(1140px,92%);margin:auto}
+header,.intro,.tools,nav{display:flex;gap:14px;align-items:center;justify-content:space-between}
+header{padding:22px 0;font-size:14px}
+header a{text-decoration:none}
+.intro{padding:clamp(22px,4vw,50px);border-radius:26px;background:#183f36;color:#fff9ea;flex-wrap:wrap}
+.intro small,.count{color:#ffdb94;font-weight:bold;letter-spacing:.09em}
+h1{margin:8px 0 14px;line-height:1.25;font-size:clamp(30px,5vw,56px)}
+p{margin:0}
+.count{white-space:nowrap}
+strong{font-size:clamp(36px,5vw,60px);line-height:1.1;letter-spacing:-.03em}
+.tools{margin:28px 0 12px;gap:8px}
+input,button{min-height:48px;padding:10px 18px;font:inherit;border-radius:14px;border:1px solid #bbcfc2}
+input{min-width:0;flex:1}
+button{background:#19463b;color:white;font-size:14px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+#notice{font-size:14px;margin-bottom:18px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:20px;align-items:start}
+article{border:1px solid #dedfd0;background:#fffefa;border-radius:20px;overflow:hidden}
+.art{background:#efe9d1;position:relative}
+article:nth-child(4n+2) .art{background:#dae9e1}
+article:nth-child(4n+3) .art{background:#f5dfd1}
+article:nth-child(4n+4) .art{background:#e1e7ef}
+img{display:block;width:100%;height:230px;object-fit:contain;padding:16px}
+.art span{position:absolute;top:12px;left:12px;background:#fffdf3e6;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}
+.body{padding:18px;font-size:14px;overflow-wrap:anywhere}
+h2{margin:0 0 6px;font-size:19px;line-height:1.55}
+details{margin:14px 0;border-block:1px solid #e4e8dc;padding:10px 0}
+summary{cursor:pointer}
+details div{font-variant-numeric:tabular-nums;white-space:pre-line;font-size:13px}
+nav{justify-content:center;margin:28px auto}
+[hidden]{display:none!important}
+aside{margin:32px 0 20px;background:#e8eddf;border-radius:18px;padding:24px}
+aside a{display:inline-block;margin-top:12px}
+footer{padding:12px 0 42px;font-size:13px;color:#52675f}
+@media(max-width:520px){.intro p,aside{font-size:14px}input{padding:8px;font-size:16px}button{padding:10px}input::placeholder{font-size:13px}header{font-size:13px}}

@@ -17,12 +17,4 @@
 @media(max-width:700px){.digital-collection{padding:21px 15px}.collection-actions{grid-template-columns:1fr}.shared-cat-hero{grid-template-columns:1fr;padding:23px 17px}.shared-cat-hero img{max-height:330px}.shared-cat-details{grid-template-columns:1fr}.shared-cat-cta{width:100%;justify-content:center;box-sizing:border-box}.result-feature>.journey-journal,.result-feature>#resultLifestyle{padding:18px 13px}.dj-ieneko.result-feature[open]{padding:0 16px 22px}.dj-ieneko.result-feature[open]>summary{margin:0 -16px 22px;padding-inline:16px}.result-feature>summary span{max-width:46%;text-align:right}}
 .collection-monogram{transform:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 
-#openCollection{font-size:14px;min-height:44px;padding:10px 20px}
-#savedCats{margin:auto;width:min(92vw,540px);max-height:82dvh;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;color:#fff9e9}
-#savedCats::backdrop{background:#0a2823ab}
-#savedCats form{position:sticky;top:0;float:right;margin-left:8px}
-#savedCats form button{background:#193e36;font-size:14px;min-height:44px;padding:8px 14px}
-#savedCats>p{clear:both}
-#savedCatList{font-size:14px;line-height:1.7}
-#savedCatList .collection-tile{grid-template-columns:44px minmax(0,1fr)}
-#savedCatList a{font-size:14px;padding:9px 0;text-decoration:underline}
+#publicGallery{font-size:14px;min-height:44px;padding:10px 20px}
