@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#183b38" />
-    <link rel="manifest" href="manifest.webmanifest?v=2.28" />
+    <link rel="manifest" href="manifest.webmanifest?v=2.29" />
     <title>家猫プロジェクト | 家猫の冒険</title>
     <meta
       name="description"
@@ -14,9 +14,9 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E🐾%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="app.css?v=2.28" />
-    <link rel="stylesheet" href="appearance.css?v=2.28&amp;r=4" />
-    <link rel="stylesheet" href="lifestyle.css?v=2.28" /><link rel="stylesheet" href="card-social.css?v=2.28" />
+    <link rel="stylesheet" href="app.css?v=2.29" />
+    <link rel="stylesheet" href="appearance.css?v=2.29&amp;r=4" />
+    <link rel="stylesheet" href="lifestyle.css?v=2.29" /><link rel="stylesheet" href="card-social.css?v=2.29" />
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ</a>
@@ -55,10 +55,11 @@
             ><button class="text-link" id="resumeJourney" hidden>
               前のつづきから →
             </button>
+            <button type="button" class="button ghost" id="openCollection" aria-haspopup="dialog" aria-controls="savedCats">コレクションを見る</button>
             <p id="dataStatus" class="data-status" role="status">家猫100匹のデータを準備しています。</p>
             <div id="startError" class="start-error" role="alert" hidden>
               <p>公開版を開くか、ページを読み込み直してください。</p>
-              <a href="https://tokmatsuno.github.io/ieneko2/?v=2.28#home" class="button small primary">公開版を開く ↗</a>
+              <a href="https://tokmatsuno.github.io/ieneko2/?v=2.29#home" class="button small primary">公開版を開く ↗</a>
               <button id="retryLoad" class="text-link">もう一度読み込む</button>
             </div>
           </div>
@@ -92,7 +93,7 @@
           ><i>↗</i><span>02 <b>猫の気持ちに出会う</b></span
           ><i>↗</i><span>03 <b>まちへの一歩を持ち帰る</b></span>
         </div>
-        <a href="ienekomap2/beta/?v=2.28#lifestyle" class="city-map-entry"><div><small>好きなことと、心地よい関わり方から β</small><b>突撃隣の家猫ごはん</b><p>趣味・近所付き合い・生活の質の公開調査を参考に。遊び・おやつ・環境の案を、まちへ持ち寄る。</p></div><span aria-hidden="true">↗</span></a>
+        <a href="ienekomap2/beta/?v=2.29#lifestyle" class="city-map-entry"><div><small>好きなことと、心地よい関わり方から β</small><b>突撃隣の家猫ごはん</b><p>趣味・近所付き合い・生活の質の公開調査を参考に。遊び・おやつ・環境の案を、まちへ持ち寄る。</p></div><span aria-hidden="true">↗</span></a>
         <div class="home-purpose">
           <p class="eyebrow">WHY HOUSE CATS?</p>
           <h2>「参加しない」を責めるより、<br />参加したくなる入口を。</h2>
@@ -674,9 +675,15 @@
         </div>
       </section>
     </main>
+    <dialog id="savedCats" class="digital-collection" aria-labelledby="savedCatsTitle">
+      <form method="dialog"><button type="submit" class="button ghost" autofocus>閉じる ×</button></form>
+      <h2 id="savedCatsTitle">保存した家猫</h2>
+      <p>このブラウザでコレクションにしまった家猫を、新しい順に最大24匹まで表示します。</p>
+      <div class="collection-shelf" id="savedCatList"></div>
+    </dialog>
     <footer>
       <a class="footer-brand" href="#home"
-        >家猫の冒険 <small id="appVersion">ver2.28</small></a
+        >家猫の冒険 <small id="appVersion">ver2.29</small></a
       ><span class="footer-credit" id="teamCredit">2026年度東京大学シビックテックデザイン学講座Team 1</span>
       <div>
         <a href="#research">研究とデータ</a
@@ -706,19 +713,19 @@
     </dialog>
     <div id="toast" class="toast hidden" role="status"></div>
     <link rel="preload" as="image" href="dist/cat-clock-retro-ver2.03.png" />
-    <script src="version.js?v=2.28&amp;r=1"></script>
-    <script src="config.js?v=2.28"></script>
+    <script src="version.js?v=2.29&amp;r=1"></script>
+    <script src="config.js?v=2.29"></script>
     <script src="evidence.js?v=3"></script>
-    <script src="cat-data.js?v=2.28"></script>
-    <script src="quests.js?v=2.28"></script>
-    <script src="journey-model.js?v=2.28&amp;r=1"></script>
-    <script src="answer-input.js?v=2.28"></script>
-    <script src="opendata-core.js?v=2.28"></script>
-    <script src="public-cat-data.js?v=2.28"></script>
-    <script src="map-data-client.js?v=2.28"></script>
-    <script src="lifestyle-data.js?v=2.28"></script>
-    <script src="lifestyle-core.js?v=2.28"></script>
-    <script src="lifestyle-ui.js?v=2.28" defer></script>
+    <script src="cat-data.js?v=2.29"></script>
+    <script src="quests.js?v=2.29"></script>
+    <script src="journey-model.js?v=2.29&amp;r=1"></script>
+    <script src="answer-input.js?v=2.29"></script>
+    <script src="opendata-core.js?v=2.29"></script>
+    <script src="public-cat-data.js?v=2.29"></script>
+    <script src="map-data-client.js?v=2.29"></script>
+    <script src="lifestyle-data.js?v=2.29"></script>
+    <script src="lifestyle-core.js?v=2.29"></script>
+    <script src="lifestyle-ui.js?v=2.29" defer></script>
     <dialog id="summonDialog" aria-labelledby="summonTitle" aria-describedby="summonText">
       <div class="summon-stage">
         <p class="eyebrow">THE ATELIER OF LITTLE MOMENTS</p>
@@ -730,11 +737,11 @@
         <button id="skipSummon" class="summon-skip">すぐに猫に会う →</button>
       </div>
     </dialog>
-    <script src="cat-studio.js?v=2.28&amp;r=2"></script>
-    <script src="card-identity.js?v=2.28"></script><script src="card-renderer.js?v=2.28"></script>
-    <script src="card-collection.js?v=2.28"></script>
-    <script src="music-data.js?v=2.28"></script><script src="dj-core.js?v=2.28"></script>
-    <script src="card-ui.js?v=2.28"></script><script src="dj-ui.js?v=2.28"></script>
-    <script src="app.js?v=2.28&amp;r=5"></script><script src="install-ui.js?v=2.28"></script>
+    <script src="cat-studio.js?v=2.29&amp;r=2"></script>
+    <script src="card-identity.js?v=2.29"></script><script src="card-renderer.js?v=2.29"></script>
+    <script src="card-collection.js?v=2.29"></script>
+    <script src="music-data.js?v=2.29"></script><script src="dj-core.js?v=2.29"></script>
+    <script src="card-ui.js?v=2.29"></script><script src="dj-ui.js?v=2.29"></script>
+    <script src="app.js?v=2.29&amp;r=5"></script><script src="install-ui.js?v=2.29"></script>
   </body>
 </html>

@@ -1,6 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const core=require('../card-identity.js'),collection=require('../card-collection.js'),dj=require('../dj-core.js'),data=require('../music/playlist.json');
 class Element{
+  replaceChildren(){this.children=[];this.textContent='';}
+  append(...items){(this.children??=[]).push(...items);}
+  showModal(){this.open=true;}
   constructor(){this.value='';this.textContent='';this.innerHTML='';this.dataset={};this.disabled=false;this.attrs={};this.listeners=new Map();this.style={setProperty(){}};this.inputs=[];}
   setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,fn){this.listeners.set(k,fn);}querySelectorAll(){return this.inputs;}focus(){}select(){}remove(){}click(){this.clicked=true;}
   emit(name,event={}){return this.listeners.get(name)?.(event);}
@@ -21,6 +24,11 @@ const tick=async()=>{for(let n=0;n<8;n++)await Promise.resolve();};
 const look={theme:{ink:'#123456',gold:'#bca876'},finalPose:'hello',signature:'12321'},next=name=>({cat:{no:64,name},look,answers:[{choice:0},{choice:0},{choice:0},{choice:1}]});
 async function finishLast(id){await tick();const r=renders.at(-1);r.resolve({blob:{id},width:1080,height:1350});await tick();}
 (async()=>{
+ context.window.localStorage=context.localStorage;
+ const openShelf=()=>get('#openCollection').emit('click');
+ openShelf();
+ assert(get('#savedCats').open);
+ assert.match(get('#savedCatList').textContent,/まだ家猫/);
  const ui=context.window.CardUI;
  ui.update(next('最初のタイプ'));await tick();assert.equal(get('#downloadCard').disabled,true);assert.equal(get('#shareCardLine').attrs['aria-disabled'],'true');
  get('#cardNickname').value='最新の猫';get('#cardStatusInput').value='のんびり見学';get('#cardCustomLike').value='朝のお茶';get('#cardLikeOptions').inputs=[{value:'読書',checked:true},{value:'おやつ',checked:false}];
@@ -33,6 +41,12 @@ async function finishLast(id){await tick();const r=renders.at(-1);r.resolve({blo
  nav.canShare=()=>false;await get('#shareCardImage').emit('click');assert.equal(downloads.length,1);assert.equal(downloads[0].url,'blob:latest');assert(get('#cardShareStatus').textContent.includes('画像を保存'));
  get('#downloadInstagram').emit('click');assert.equal(downloads.at(-1).name,'ieneko-instagram.png');assert.equal(downloads.at(-1).url,'blob:latest','Instagram must save exactly the same prepared card image.');
  get('#collectCard').emit('click');assert.equal(collection.load(context.localStorage).length,1);assert.equal(collection.load(context.localStorage)[0].code,'IENEKO-064-12321');
+ openShelf();
+ const shelf=get('#savedCatList');
+ assert.equal(shelf.children.length,1);
+ assert.equal(shelf.children[0].children[1].children[2].href,'./cards/064/');
+ openShelf();
+ assert.equal(shelf.children.length,1);
  assert(!elements.has('#cardFormat'));assert.equal(renders.length,2);
  get('#cardInvitation').value='小さな試食会';get('#cardContribution').value='写真で記録すること';get('#cardPlace').value='途中で帰ってもいい場所';get('#cardEditor').emit('input');assert.equal(ui.profile().invitation,'小さな試食会');assert.equal(ui.profile().contribution,'写真で記録すること');assert.equal(ui.profile().place,'途中で帰ってもいい場所');assert.equal(storage.size,2);assert(storage.has('ieneko2-card-profile-v1'));assert(storage.has(collection.KEY));
  doc.dispatchEvent(new context.CustomEvent('ieneko:favorite-track',{detail:{id:'panama'}}));await finishLast('song');assert.equal(ui.getCard().track.title,'Panama');
