@@ -39,5 +39,14 @@ async function finishLast(id){await tick();const r=renders.at(-1);r.resolve({blo
  get('#cardInvitation').value='小さな試食会';get('#cardContribution').value='写真で記録すること';get('#cardPlace').value='途中で帰ってもいい場所';get('#cardEditor').emit('input');assert.equal(ui.profile().invitation,'小さな試食会');assert.equal(ui.profile().contribution,'写真で記録すること');assert.equal(ui.profile().place,'途中で帰ってもいい場所');assert.equal(storage.size,1);assert(storage.has('ieneko2-card-profile-v1'));assert(!storage.has(collection.KEY));
  doc.dispatchEvent(new context.CustomEvent('ieneko:favorite-track',{detail:{id:'panama'}}));await finishLast('song');assert.equal(ui.getCard().track.title,'Panama');
  doc.dispatchEvent(new context.CustomEvent('ieneko:favorite-track',{detail:{id:''}}));await finishLast('no-song');assert.equal(ui.getCard().track,null);
+ assert.equal(get('#keepCat').disabled,false);
+ get('#keepCat').emit('click');
+ const kept=collection.load(context.localStorage);
+ assert.equal(kept.length,1);
+ assert.equal(kept[0].snapshot.card.invitation,'小さな試食会');
+ assert.equal(kept[0].snapshot.look.signature,look.signature);
+ get('#keepCat').emit('click');
+ assert.equal(collection.load(context.localStorage).length,1);
+ assert.match(get('#cardBuildStatus').textContent,/公開はされません/);
  console.log('PASS: profile edits read all selected hobbies, delayed renders cannot overwrite edits, prepared image files reach native share, cancellation stays unsent, unsupported share downloads, Instagram saves the same card, the format selector is removed, new card fields remain local, and selected songs can be removed.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
