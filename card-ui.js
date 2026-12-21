@@ -52,3 +52,49 @@
   window.CardUI={update,profile:()=>core.profile(saved),getCard:()=>card};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+(function () {
+  'use strict';
+  const open = document.querySelector('#openCollection');
+  const dialog = document.querySelector('#savedCats');
+  const list = document.querySelector('#savedCatList');
+  open.addEventListener('click', () => {
+    list.replaceChildren();
+    let rows;
+    try {
+      rows = window.CardCollection.load(window.localStorage);
+    } catch {
+      list.textContent = 'このブラウザでは保存内容を読み込めません。';
+      dialog.showModal();
+      return;
+    }
+    if (!rows.length) {
+      list.textContent = 'まだ家猫はいません。診断結果で「この家猫をコレクションにしまう」を押すと、次からここで会えます。';
+    }
+    for (const row of rows) {
+      const tile = document.createElement('article');
+      tile.className = 'collection-tile';
+      const mark = document.createElement('span');
+      mark.className = 'collection-monogram';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.textContent = '家猫';
+      const info = document.createElement('div');
+      const code = document.createElement('small');
+      code.textContent = row.code;
+      const title = document.createElement('b');
+      title.textContent = row.type;
+      info.append(code, title);
+      if (Number.isInteger(row.catNo) && row.catNo >= 1 && row.catNo <= 100) {
+        const link = document.createElement('a');
+        link.href = './cards/' + String(row.catNo).padStart(3, '0') + '/';
+        link.textContent = '猫の詳細を見る ↗';
+        link.setAttribute('aria-label', row.type + 'の詳細を見る');
+        info.append(link);
+      }
+      tile.append(mark, info);
+      list.append(tile);
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+})();
