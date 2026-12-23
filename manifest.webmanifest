@@ -1,8 +1,9 @@
 {
-  "name": "家猫の冒険",
-  "short_name": "家猫",
+  "name": "いえネコ！？の冒険",
+  "short_name": "いえネコ！？の冒険",
+  "id": "/ieneko2/?v=2.28",
   "description": "100匹の家猫と、まちへの小さな入口を探す。",
-  "start_url": "./?v=2.28#home",
+  "start_url": "./?v=2.34#home",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f2e7",

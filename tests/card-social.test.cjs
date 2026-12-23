@@ -33,7 +33,21 @@ for(const t of data.tracks){assert.match(t.youtube_id,/^[\w-]{11}$/);assert.equa
 for(let quadrant=0;quadrant<4;quadrant++){assert.equal(dj.filter(data,{quadrant}).length,6);assert(dj.recommend(data,{quadrant}).slice(0,6).every(t=>t.quadrant===quadrant));}
 assert.equal(dj.recommend(data,{quadrant:3,pose:'evh-tapping'})[0].id,'panama');assert.equal(dj.recommend(data,{quadrant:0,pose:'kamehameha'})[0].id,'chala');assert.equal(dj.recommend(data,{quadrant:2,pose:'dj'})[0].id,'september');assert.equal(dj.filter(data,{query:'van halen'}).length,2);assert.equal(dj.filter(data,{query:'猫'}).length,1);assert.equal(dj.filter(data,{query:'unknown-track'}).length,0);
 const context=vm.createContext({window:{}});vm.runInContext(read('music-data.js'),context);assert.deepEqual(JSON.parse(JSON.stringify(context.window.IENEKO_PLAYLIST)),data);
-for(const no of [1,64,100]){const page=read('cards/'+String(no).padStart(3,'0')+'/index.html');assert(page.includes('og:title'));assert(page.includes('og:image'));assert(page.includes('あなたも家猫の冒険へ'));assert(page.includes('心が動くきっかけ'));assert(page.includes('立ち寄りたくなる場所'));assert(page.includes('小さなアクション'));assert(!page.includes('見本ねこ'));assert(!page.includes('favoriteTrack'));}
+vm.runInContext(read('version.js'),context);
+const {title,team,version}=context.window.IENEKO_RELEASE;
+assert.equal(title,'いえネコ！？の冒険');
+assert.equal(team,'いえネコ!? の冒険プロジェクト');
+const manifest=JSON.parse(read('manifest.webmanifest'));
+assert.equal(manifest.name,title);
+assert.equal(manifest.short_name,title);
+assert(line.searchParams.get('text').includes(title));
+for(const file of ['index.html','my-cats.html','gallery.html','ienekomap2/index.html','ienekomap2/beta/index.html','lifestyle-data/index.html']){
+  const markup=read(file);
+  assert(markup.match(/<title>(.*?)<\/title>/)[1].includes(title),file);
+  assert(markup.includes(team),file);
+  assert(!markup.includes('家猫の冒険')&&!markup.includes('シビックテックデザイン学講座'),file);
+}
+for(let no=1;no<=100;no++){const page=read('cards/'+String(no).padStart(3,'0')+'/index.html');assert(page.includes('og:title'));assert(page.includes('og:image'));assert(page.includes('あなたも'+title+'へ'));assert(page.includes('の名刺 | '+title+'"'));assert(page.includes(team));assert(page.includes('ver'+version));assert(page.includes('心が動くきっかけ'));assert(page.includes('立ち寄りたくなる場所'));assert(page.includes('小さなアクション'));assert(!page.includes('見本ねこ'));assert(!page.includes('favoriteTrack'));}
 const ui=read('card-ui.js');assert(!/fetch\(|MapDataClient|sendBeacon|XMLHttpRequest/.test(ui));assert(ui.includes('navigator.share({files:[file]'));assert(ui.includes("error.name==='AbortError'"));assert(!ui.includes('投稿しました'));const renderer=read('card-renderer.js');assert(!/JourneyModel|percentages|weights|look\.values|\.point\./.test(renderer));
 assert(!/\bqrcode\b|qrURL/.test(renderer));assert(renderer.includes('tilePattern'));assert(renderer.includes('COLLECTION ID'));
 console.log('PASS: conversation-card fields, editable preferences, single image size, participation phrases, icon labels, no QR, local collection IDs, 100 detailed static share pages, 24 official-source tracks, 4 six-song sets and pose-aware recommendations.');

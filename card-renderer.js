@@ -24,7 +24,7 @@
     tilePattern(ctx,t);
     const glow=ctx.createRadialGradient(910,100,30,620,500,950);glow.addColorStop(0,'#ffffff14');glow.addColorStop(1,'#ffffff00');ctx.fillStyle=glow;ctx.fillRect(0,0,dim.width,dim.height);
     rounded(ctx,28,26,1024,1298,29,'#00000012',t.gold);rounded(ctx,40,38,1000,1274,22,null,t.gold+'77');
-    monogram(ctx,82,87,t);ctx.fillStyle=t.gold;ctx.font=`800 28px ${serif}`;ctx.fillText('家猫の冒険',140,104);ctx.font=`800 17px ${sans}`;ctx.textAlign='right';ctx.fillText('DIGITAL IENEKO COLLECTION',1002,103);ctx.textAlign='left';
+    monogram(ctx,82,87,t);ctx.fillStyle=t.gold;ctx.font=`800 28px ${serif}`;ctx.fillText(window.IENEKO_RELEASE.title,140,104);ctx.font=`800 17px ${sans}`;ctx.textAlign='right';ctx.fillText('DIGITAL IENEKO COLLECTION',1002,103);ctx.textAlign='left';
     fitText(ctx,card.nickname,{x:76,y:167,width:915,size:card.hasNickname?56:43,min:32,maxLines:1,color:'#fff5df',font:serif});
     ctx.fillStyle=t.gold;ctx.font=`800 19px ${sans}`;ctx.fillText('タイプ',78,233);
     fitText(ctx,card.type,{x:76,y:296,width:440,size:60,min:30,maxLines:3,lineHeight:1.28,color:'#fff8e5',font:serif});
