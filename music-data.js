@@ -1,7 +1,7 @@
 /* Built from music/playlist.json. Official source links are included per track. */
 window.IENEKO_PLAYLIST = {
   "version": "2.20",
-  "curation": "Team 1による作品内の選曲。嗜好・性格・施策効果の推定ではない。",
+  "curation": "いえネコ!? の冒険プロジェクトによる作品内の選曲。嗜好・性格・施策効果の推定ではない。",
   "legacy_note": "旧版DJの画面構成と猫に曲を結び付ける考え方を継承。手元の旧CSVは曲欄が未収録。別の旧版「bar_ieneko(1).html」で確認した3曲を維持し、新しい曲を加えた。",
   "tracks": [
     {

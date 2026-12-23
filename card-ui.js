@@ -48,7 +48,7 @@
   async function share(){
     if(!cache)return;const captured=cache,file=fileOf(captured);
     if(!navigator.share||!navigator.canShare?.({files:[file]})){download();status('この環境では画像の直接共有に対応していないため、画像を保存しました。LINEやSNSでこの画像を選んでください。');return;}
-    try{await navigator.share({files:[file],title:captured.card.type+' / 家猫の名刺',text:core.caption(captured.card)});status('共有メニューを閉じました。送信や投稿の結果は、共有先のアプリで確認してください。');}
+    try{await navigator.share({files:[file],title:captured.card.type+'の名刺 | '+window.IENEKO_RELEASE.title,text:core.caption(captured.card)});status('共有メニューを閉じました。送信や投稿の結果は、共有先のアプリで確認してください。');}
     catch(error){status(error.name==='AbortError'?'共有をキャンセルしました。カードはそのまま残っています。':'共有メニューを開けませんでした。「画像を保存」から共有できます。');}
   }
   async function copy(){const text=$('#shareCaption').value;try{await navigator.clipboard.writeText(text);status('紹介文をコピーしました。画像と一緒に貼り付けられます。');}catch{$('#shareCaption').focus();$('#shareCaption').select();status('下の紹介文を選択しました。コピーしてお使いください。');}}

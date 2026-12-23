@@ -258,13 +258,14 @@ function showScreen(id) {
   }
   if (id === "cats") renderCats($("#catSearch").value);
   if (id === "home" && state.answers.length) setPose(".hero-cat","hello");
+  const appTitle = window.IENEKO_RELEASE.title;
   document.title = {
-    home: "家猫プロジェクト | あなたのペースで、まちとつながる。",
-    journey: `第${state.step + 1}地点 | 家猫プロジェクト`,
-    complete: "今日の家猫カード | 家猫プロジェクト",
-    world: "みんなの世界 | 家猫プロジェクト",
-    cats: "100匹の家猫図鑑 | 家猫プロジェクト",
-    research: "研究とデータ | 家猫プロジェクト",
+    home: appTitle,
+    journey: `第${state.step + 1}地点 | ${appTitle}`,
+    complete: `今日の家猫カード | ${appTitle}`,
+    world: `みんなの世界 | ${appTitle}`,
+    cats: `100匹の家猫図鑑 | ${appTitle}`,
+    research: `研究とデータ | ${appTitle}`,
   }[id];
   window.scrollTo({ top: 0, behavior: "instant" });
   if (resultAnchor && id === "complete") {
@@ -388,7 +389,7 @@ function renderQuestion() {
   clearTimeout(blendPaintTimer);
   feedbackOpen = false;
   $("#journey").classList.remove("is-feedback");
-  document.title = `第${state.step + 1}地点 | 家猫の冒険`;
+  document.title = `第${state.step + 1}地点 | ${window.IENEKO_RELEASE.title}`;
   $("#stepCount").textContent = `0${state.step + 1} / 05`;
   $("#chapterNumber").textContent = String(state.step+1).padStart(2,'0');
   $("#chapterPlace").textContent = q.place;

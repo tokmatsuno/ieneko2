@@ -19,6 +19,7 @@ const context=vm.createContext({window:{CardIdentity:core,CardCollection:collect
  CatStudio:{render:async()=> 'data:image/png;base64,art'},CardRenderer:{render:(card,art,format)=>new Promise((resolve,reject)=>renders.push({card,art,format,resolve,reject}))},
  URL:{createObjectURL:blob=>'blob:'+blob.id,revokeObjectURL(){}},File:class{constructor(parts,name,options){this.parts=parts;this.name=name;this.type=options.type;}},
  CustomEvent:class{constructor(type,options){this.type=type;this.detail=options.detail;}},setTimeout:(fn,ms)=>{const id=++serial;if(ms===180)timers.set(id,fn);return id;},clearTimeout:id=>timers.delete(id),console});
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../version.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../card-ui.js'),'utf8'),context);
 const tick=async()=>{for(let n=0;n<8;n++)await Promise.resolve();};
 const look={theme:{ink:'#123456',gold:'#bca876'},finalPose:'hello',signature:'12321'},next=name=>({cat:{no:64,name},look,answers:[{choice:0},{choice:0},{choice:0},{choice:1}]});
@@ -31,7 +32,7 @@ async function finishLast(id){await tick();const r=renders.at(-1);r.resolve({blo
  for(const fn of [...timers.values()])fn();timers.clear();await tick();assert.equal(renders.length,2);
  renders[1].resolve({blob:{id:'latest'},width:1080,height:1350});await tick();assert.equal(get('#cardPreview').src,'blob:latest');assert.equal(get('#downloadCard').disabled,false);assert(get('#cardPreview').alt.includes('最新の猫'));
  renders[0].resolve({blob:{id:'stale'},width:1080,height:1350});await tick();assert.equal(get('#cardPreview').src,'blob:latest','A slow earlier paint must not replace the edited card.');
- await get('#shareCardImage').emit('click');assert.equal(shares.length,1);assert.equal(shares[0].files[0].parts[0].id,'latest');assert(shares[0].text.includes('最新の猫'));assert(!get('#cardShareStatus').textContent.includes('投稿しました'));
+ await get('#shareCardImage').emit('click');assert.equal(shares.length,1);assert(shares[0].title.includes(context.window.IENEKO_RELEASE.title));assert(shares[0].text.includes(context.window.IENEKO_RELEASE.title));assert.equal(shares[0].files[0].parts[0].id,'latest');assert(shares[0].text.includes('最新の猫'));assert(!get('#cardShareStatus').textContent.includes('投稿しました'));
  shareMode='cancel';await get('#shareCardImage').emit('click');assert(get('#cardShareStatus').textContent.includes('キャンセル'));assert.equal(downloads.length,0,'Cancelling native share must not download unexpectedly.');
  nav.canShare=()=>false;await get('#shareCardImage').emit('click');assert.equal(downloads.length,1);assert.equal(downloads[0].url,'blob:latest');assert(get('#cardShareStatus').textContent.includes('画像を保存'));
  get('#downloadInstagram').emit('click');assert.equal(downloads.at(-1).name,'ieneko-instagram.png');assert.equal(downloads.at(-1).url,'blob:latest','Instagram must save exactly the same prepared card image.');
